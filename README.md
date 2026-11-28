@@ -52,3 +52,21 @@ Testé sur la « partie du siècle » (Byrne – Fischer 1956) : 11…Na4, 15…
 - `assets/openings.tsv` — livre d'ouvertures
 
 Licences : Stockfish (GPLv3), chesslib (Apache 2.0, `app/libs`), chess-openings (CC0).
+
+## Version web (sans installation)
+
+Le dossier `docs/` contient une version web de l'app, publiée avec GitHub Pages :
+**https://yann5wrld.github.io/chess-review/**
+
+Même logique d'analyse (portée en JavaScript depuis `core/`), avec **Stockfish 17.1 lite en
+WebAssembly** qui tourne directement dans le navigateur : rien n'est envoyé à un serveur.
+En plus : import des dernières parties d'un pseudo chess.com ou Lichess, lien de partie Lichess,
+installation sur l'écran d'accueil (PWA) et fonctionnement hors ligne après la première visite.
+
+- `docs/core.js` — PGN, classification, précision (équivalent de `core/*.kt`)
+- `docs/engine.js` — pilote Stockfish (Web Worker, UCI)
+- `docs/app.js` — interface
+- `docs/engine/` — Stockfish 17.1 lite single-thread (npm `stockfish`, GPLv3)
+- `docs/lib/chess.js` — règles des échecs (chess.js, BSD-2)
+
+Pour tester en local : `cd docs && python3 -m http.server` puis http://localhost:8000
