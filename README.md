@@ -56,7 +56,7 @@ Licences : Stockfish (GPLv3), chesslib (Apache 2.0, `app/libs`), chess-openings 
 ## Version web (sans installation)
 
 Le dossier `docs/` contient une version web de l'app, publiée avec GitHub Pages :
-**https://yann5wrld.github.io/chess-review/**
+**https://cod3xdecode.github.io/chess-review/**
 
 Même logique d'analyse (portée en JavaScript depuis `core/`), avec **Stockfish 17.1 lite en
 WebAssembly** qui tourne directement dans le navigateur : rien n'est envoyé à un serveur.
