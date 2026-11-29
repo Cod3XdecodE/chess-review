@@ -1,5 +1,5 @@
 // Cache hors ligne. Change VERSION à chaque mise à jour importante.
-const VERSION = "cr-1";
+const VERSION = "cr-2";
 const CORE = ["./", "index.html", "app.js", "core.js", "engine.js", "lib/chess.js", "pieces.css",
   "engine/stockfish.js", "engine/stockfish.wasm", "openings.tsv", "icon.svg", "manifest.webmanifest"];
 

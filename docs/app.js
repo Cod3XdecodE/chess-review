@@ -337,14 +337,16 @@ function render() {
   num.style.bottom = whiteAhead !== flipped ? "0" : "auto";
 
   // Échiquier
-  const showArrow = move && move.bestUci && move.bestUci !== move.uci && move.cls !== CLS.BOOK && move.cls !== CLS.BRILLIANT;
+  // Pas de « meilleur coup » concurrent quand le coup joué est déjà jugé au top (ex. un autre mat en 1).
+  const top = move && [CLS.BOOK, CLS.BRILLIANT, CLS.GREAT, CLS.BEST, CLS.FORCED].includes(move.cls);
+  const showArrow = move && move.bestUci && move.bestUci !== move.uci && !top;
   drawBoard(fen, move, showArrow ? move.bestUci : null);
 
   // Carte d'info
   let more;
   if (!move) more = "Glisse sur l'échiquier ou utilise les flèches pour parcourir la partie.";
   else if (move.cls === CLS.BOOK) more = move.opening || "Coup de théorie connu.";
-  else if (move.bestSan && move.bestUci !== move.uci) more = `Le meilleur coup était <b>${esc(move.bestSan)}</b>` + (move.bestLine.length > 1 ? `  ·  ${esc(move.bestLine.join(" "))}` : "");
+  else if (!top && move.bestSan && move.bestUci !== move.uci) more = `Le meilleur coup était <b>${esc(move.bestSan)}</b>` + (move.bestLine.length > 1 ? `  ·  ${esc(move.bestLine.join(" "))}` : "");
   else if (move.bestLine.length > 1) more = `Suite : ${esc(move.bestLine.slice(1).join(" "))}`;
   else more = "";
   const pill = `<span class="pill" style="background:${w >= 50 ? "#f4f4f4" : "#3a3c40"};color:${w >= 50 ? "#111" : "#fff"}">${esc(formatEval(ev))}</span>`;
